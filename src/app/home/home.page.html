@@ -1,69 +1,40 @@
 <ion-content [fullscreen]="true">
+   
+        <ion-list>
 
-    <!-- BOTÃO HAMBURGUINHO(||| MENU) -->
-<ion-menu contentId="main-content">
-  <ion-header>
-    <ion-toolbar>
-      <ion-title>Configuração</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  <ion-content class="ion-padding">
-    <ion-row>
-        <ion-col size="3">
-            <ion-avatar>
-                <img src="https://images.pexels.com/photos/36486341/pexels-photo-36486341.jpeg" alt="">
-            </ion-avatar>
-        </ion-col>
-        <ion-col size="9">
-            <ion-item>
-                Barrigudinha Seleide
-            </ion-item>
-            <ion-item>
-                ba_sarada123@gmail.com
-            </ion-item>
-            <ion-item>
-                @barrsa
-            </ion-item>
-        </ion-col>
-    </ion-row>
-    <ion-row>
-        <ion-col size="12">
-        <ion-item>
-            <ion-icon name="color-wand-outline" slot="start"></ion-icon>
-            <ion-label>Tema</ion-label>
-        </ion-item>
-        <ion-item>
-            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
-            <ion-label>Alterar Senha</ion-label>
-        </ion-item>
-        <ion-item>
-            <ion-icon name="person-outline" slot="start" ></ion-icon>
-            <ion-label>Desativar Conta</ion-label>
-        </ion-item>
+  <ng-container *ngFor="let livro of this.livros">
+     <ion-item>
+        <ion-label>
+            Título:{{livro.titulo}}
+        </ion-label>
+     </ion-item>
 
-    </ion-col>
-    </ion-row>
-  </ion-content>
-</ion-menu>
-<div class="ion-page" id="main-content">
-  <ion-header>
-    <ion-toolbar>
-      <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
-      </ion-buttons>
-      <ion-title>Sistema 1.0</ion-title>
+     <ion-item>
+        <ion-label>
+            Sinopse:{{livro.sinopse}}
+        </ion-label>
+     </ion-item>
+     <ion-item>
+        <ion-label>
+            Número de páginas{{livro.paginas}}
+        </ion-label>
+     </ion-item>
+     <ion-item>
+        <ion-label>
+            Categorias
+        </ion-label>
+        <ng-container *ngFor="let categoria of livro.categoria">
+            <h3 *ngIf="categoria.nome == 'Científico'" style="color:red;">{{categoria.nome}}</h3>
+            <h3 *ngIf="categoria.nome == 'Auto-ajuda'" style="color:blue;">{{categoria.nome}}</h3>
+            <h3 *ngIf="categoria.nome == 'Romance'" style="color:rgb(183, 0, 255);">{{categoria.nome}}</h3>
+             <h3 *ngIf="categoria.nome == 'Ficção'" style="color:rgb(200, 255, 0);">{{categoria.nome}}</h3>
+        </ng-container>
+     </ion-item>
+  </ng-container>
 
-    </ion-toolbar>
-  </ion-header>
-  <ion-content class="ion-padding"> 
-    <ion-row>
-        <ion-col size="12">
-            <ion-datetime></ion-datetime>
+        </ion-list> 
+      
 
-        </ion-col>
-    </ion-row>
-    </ion-content>
-</div>
-    
-    
+
+
 </ion-content>
